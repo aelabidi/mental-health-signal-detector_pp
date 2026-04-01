@@ -120,14 +120,14 @@ class CPUUnpickler(pickle.Unpickler):
                     pass
 
             if "roberta" in module.lower() or "sdpa" in name.lower():
+
                 class _CompatMissingModule(torch.nn.Module):
                     def __init__(self, *args, **kwargs):
                         super().__init__()
 
                     def forward(self, *args, **kwargs):
                         raise RuntimeError(
-                            f"Missing transformer class during unpickling: {module}.{name}. "
-                            "Use a compatible transformers version for this artifact."
+                            f"Missing transformer class during unpickling: {module}.{name}. Use a compatible transformers version for this artifact."
                         )
 
                 _CompatMissingModule.__name__ = name

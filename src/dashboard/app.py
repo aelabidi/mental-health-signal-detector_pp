@@ -35,9 +35,7 @@ API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 # Header
 st.title("🧠 Mental Health Signal Detector")
-st.markdown(
-    "Analyze text for potential mental health signals using advanced machine learning models."
-)
+st.markdown("Analyze text for potential mental health signals using advanced machine learning models.")
 
 # Sidebar configuration
 with st.sidebar:
@@ -52,7 +50,7 @@ with st.sidebar:
             "roberta": "🧠 RoBERTa Base (Advanced)",
         }[x],
     )
-    
+
     st.markdown("---")
     st.subheader("ℹ️ About Models")
     st.markdown(
@@ -108,7 +106,7 @@ if predict_btn:
                 )
                 response.raise_for_status()
                 result = response.json()
-                
+
                 label = result.get("label", 0)
                 probability = result.get("probability", 0)
                 source_language = result.get("source_language", "unknown")
@@ -127,24 +125,16 @@ if predict_btn:
                     if translated_text:
                         with st.expander("See translated text used for analysis"):
                             st.write(translated_text)
-                
+
                 st.markdown("---")
                 st.markdown("### 📊 Prediction Results")
-                
+
                 # Result display
                 if label == 1:
-                    st.error(
-                        f"🚨 **Distress Signal Detected**\n\n"
-                        f"Confidence: {probability:.1%}",
-                        icon="⚠️"
-                    )
+                    st.error(f"🚨 **Distress Signal Detected**\n\nConfidence: {probability:.1%}", icon="⚠️")
                 else:
-                    st.success(
-                        f"✅ **No Distress Signal**\n\n"
-                        f"Confidence: {1-probability:.1%}",
-                        icon="👍"
-                    )
-                
+                    st.success(f"✅ **No Distress Signal**\n\nConfidence: {1 - probability:.1%}", icon="👍")
+
                 # Metric display
                 col1, col2 = st.columns(2)
                 with col1:
@@ -156,28 +146,24 @@ if predict_btn:
                 with col2:
                     st.metric(
                         "Safe Probability",
-                        f"{1-probability:.1%}",
+                        f"{1 - probability:.1%}",
                         delta=None,
                     )
-                
+
                 # Progress bar
                 st.progress(probability, text=f"Signal Strength: {probability:.1%}")
-                
+
                 st.markdown("---")
                 st.info(
                     "💡 **Note**: This tool is for informational purposes only. "
                     "If you're concerned about mental health, please consult a professional."
                 )
-                
+
             except requests.exceptions.Timeout:
                 st.error("❌ Request timeout. The API might be slow or offline.")
             except requests.exceptions.ConnectionError:
-                st.error(
-                    f"❌ Cannot connect to API at {API_URL}. "
-                    "Make sure the API service is running."
-                )
+                st.error(f"❌ Cannot connect to API at {API_URL}. Make sure the API service is running.")
             except requests.exceptions.HTTPError as e:
                 st.error(f"❌ API Error: {e.response.status_code} - {e.response.text}")
             except Exception as e:
                 st.error(f"❌ Unexpected error: {str(e)}")
-

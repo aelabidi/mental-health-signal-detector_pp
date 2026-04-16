@@ -1,6 +1,6 @@
 # Mental Health Signal Detector
 
-An advanced machine learning system for detecting mental health signals in text using multiple state-of-the-art models. Supports **multiple languages** with automatic translation via Google Translate, and provides both an RESTful API and interactive Streamlit dashboard.
+An advanced machine learning system for detecting mental health signals in text using multiple state-of-the-art models. Supports **multiple languages** with automatic translation via Google Translate, and provides both a RESTful API and an interactive Streamlit dashboard.
 
 **Artefact School of Data - Group Project**
 
@@ -16,10 +16,16 @@ An advanced machine learning system for detecting mental health signals in text 
   - [Dashboard](#dashboard)
 - [Models](#-models)
 - [Architecture](#-architecture)
-- [Project Structure](#-project-structure)
 - [Testing](#-testing)
 - [Docker Deployment](#-docker-deployment)
+- [Multilingual Support](#-multilingual-support)
+- [Data](#-data)
+- [Configuration](#-configuration)
 - [Contributing](#-contributing)
+- [License](#-license)
+- [Team](#-team)
+- [Disclaimer](#-disclaimer)
+- [Roadmap](#-roadmap)
 
 ---
 
@@ -61,8 +67,8 @@ An advanced machine learning system for detecting mental health signals in text 
 
 ```bash
 # Clone repository
-git clone <https://github.com/stanislav-grinchenko/mental-health-signal-detector/tree/aimenl>
-cd mental-health-signal-detector
+git clone https://github.com/aelabidi/mental-health-signal-detector_pp
+cd mental-health-signal-detector_pp
 
 # Install dependencies
 pip install -r requirements.txt
@@ -207,7 +213,7 @@ This ensures compatibility across environments while preferring the cleaner loca
 ## 🏗️ Architecture
 
 ```
-mental-health-signal-detector/
+mental-health-signal-detector_pp/
 ├── src/
 │   ├── api/                    # FastAPI REST service
 │   │   ├── main.py             # Endpoints
@@ -216,7 +222,7 @@ mental-health-signal-detector/
 │   ├── dashboard/              # Streamlit UI
 │   │   └── app.py              # Interactive interface
 │   ├── training/               # Model training & inference
-│   │   ├── train.py            # AR training pipeline
+│   │   ├── train.py            # Main training pipeline
 │   │   ├── train_xgboost.py    # XGBoost training
 │   │   ├── predict.py          # Prediction functions
 │   │   └── preprocess.py       # Text preprocessing
@@ -231,7 +237,9 @@ mental-health-signal-detector/
 │   ├── distilbert_base_files/  # Local HuggingFace format (newer)
 │   ├── mental_roberta_base.pkl
 │   ├── mental_roberta_base_files/  # Local HuggingFace format (newer)
-│   └── tfidf_vectorizer.pkl
+│   ├── tfidf_vectorizer.pkl
+│   ├── xgb_depression_classifier.pkl
+│   └── xgb_tfidf_vectorizer.pkl
 ├── data/
 │   ├── raw/                    # Raw datasets
 │   └── reddit_depression_dataset_cleaned_v1.csv
